@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Shortcut</title>
+<style>
+  body{font:16px -apple-system,system-ui,sans-serif;display:grid;place-items:center;height:100vh;margin:0;text-align:center}
+  a{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:10px;background:#0a84ff;color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<div>
+  <div id="msg">Opening…</div>
+  <a id="btn" href="#" hidden>Open in Shortcuts</a>
+</div>
+<script>
+  const name = new URLSearchParams(location.search).get("n");
+  const msg = document.getElementById("msg");
+  const btn = document.getElementById("btn");
+
+  if (!name) {
+    msg.textContent = "No shortcut name provided.";
+  } else {
+    const url = "shortcuts://open-shortcut?name=" + encodeURIComponent(name);
+    msg.textContent = "Opening “" + name + "”…";
+    btn.href = url;
+    btn.hidden = false;           // fallback if the auto-open is blocked
+    location.href = url;          // auto-open
+  }
+</script>
+</body>
+</html>
